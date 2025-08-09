@@ -17,7 +17,7 @@ import pandas as pd
 import os
 
 # --- Configuration ---
-MODEL_PATH = "VijayChandra/english-to-telugu-translator-nllb"
+MODEL_PATH = "VijayChandra/english-to-telugu-translator-nllb/nllb_en_te_finetuned"
 SRC_LANG = "eng_Latn"
 TGT_LANG = "tel_Telu"
 CORPUS_FILE = "corpus_contributions.csv"
@@ -26,19 +26,36 @@ CORPUS_FILE = "corpus_contributions.csv"
 # Use st.cache_resource to load the model and tokenizer only once.
 # This is a crucial performance optimization for Streamlit apps.
 @st.cache_resource
+# def load_model():
+#     """
+#     Loads the fine-tuned translation model and tokenizer from the local directory.
+#     Returns:
+#         tuple: A tuple containing the loaded model and tokenizer.
+#     """
+#     try:
+#         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+#         model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_PATH)
+#         return model, tokenizer
+#     except Exception as e:
+#     # If the model is not found, display an error message and stop the app.
+#         st.error(f"Error loading model from Hugging Face Hub: {MODEL_PATH}")
+#         st.error("Please check the model path and your internet connection.")
+#         st.error(f"Details: {e}")
+#         st.stop()
+
 def load_model():
-    """
-    Loads the fine-tuned translation model and tokenizer from the local directory.
-    Returns:
-        tuple: A tuple containing the loaded model and tokenizer.
-    """
     try:
-        tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
-        model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_PATH)
+        tokenizer = AutoTokenizer.from_pretrained(
+            "VijayChandra/english-to-telugu-translator-nllb",
+            subfolder="nllb_en_te_finetuned"
+        )
+        model = AutoModelForSeq2SeqLM.from_pretrained(
+            "VijayChandra/english-to-telugu-translator-nllb",
+            subfolder="nllb_en_te_finetuned"
+        )
         return model, tokenizer
     except Exception as e:
-    # If the model is not found, display an error message and stop the app.
-        st.error(f"Error loading model from Hugging Face Hub: {MODEL_PATH}")
+        st.error(f"Error loading model from Hugging Face Hub: VijayChandra/english-to-telugu-translator-nllb/nllb_en_te_finetuned")
         st.error("Please check the model path and your internet connection.")
         st.error(f"Details: {e}")
         st.stop()
