@@ -1,3 +1,14 @@
+---
+title: English to Telugu Translator
+emoji: '🚀'
+colorFrom: blue
+colorTo: green
+sdk: streamlit
+sdk_version: "1.35.0"
+app_file: app.py
+pinned: false
+---
+
 # English to Telugu Translator & Corpus Collector
 
 ![SOAI 2025 Banner](https://img.shields.io/badge/SOAI%202025-Internship%20Project-blue)
@@ -14,7 +25,7 @@ This project is an AI-powered translation tool built for the **SOAI 2025 Interns
 
 ## Live Application & Model
 
--   **Live App:** [Link to your deployed Hugging Face Space will go here]
+-   **Live App:** [https://huggingface.co/spaces/VijayChandra/english-to-telugu-translator](https://huggingface.co/spaces/VijayChandra/english-to-telugu-translator)
 -   **AI Model:** The fine-tuned model is hosted on the Hugging Face Hub here: [VijayChandra/english-to-telugu-translator-nllb](https://huggingface.co/VijayChandra/english-to-telugu-translator-nllb)
 
 ---
